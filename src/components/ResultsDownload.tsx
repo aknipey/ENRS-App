@@ -76,7 +76,7 @@ export const ResultsDownload = memo(function ResultsDownloadComp() {
           });
         }
 
-        createTable(worksheet, table, standards);
+        createTable(worksheet, table, standards, sampleFileAtom);
       });
 
       const buffer = await workbook.xlsx.writeBuffer();

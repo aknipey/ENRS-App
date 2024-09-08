@@ -8,11 +8,12 @@ import { writeResults } from "./placeResults";
 export const createTable = (
   worksheet: ExcelJS.Worksheet,
   table: JSONObject,
-  standards: Standard[]
+  standards: Standard[],
+  sampleFile: JSONObject
 ) => {
   writeHeaders(worksheet, table);
   let rowNum = writeStandards(worksheet, standards);
-  writeResults(worksheet, table);
+  writeResults(worksheet, table, sampleFile);
   //formatSheet(worksheet);
 
 };

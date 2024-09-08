@@ -117,18 +117,81 @@ const writeUnits = (worksheet: ExcelJS.Worksheet, table: JSONObject) => {
   }
 };
 
-const writeData = (worksheet: ExcelJS.Worksheet, table: JSONObject) => {
+const writeData = (
+  worksheet: ExcelJS.Worksheet,
+  table: JSONObject,
+  sampleFile: JSONObject
+) => {
   const width = worksheet.columnCount;
-  for (let i = 0; i < width; i++) {
-    
-  }
-}
+
+  // Only samples that have been checked against a standard
+  const sampleCodes = new Set<string>();
+  table.data.forEach((test: JSONObject) => {
+    if (test.hasStandard) {
+      sampleCodes.add(String(test.SampleCode));
+    }
+  });
+
+  sampleCodes.forEach((sampleCode) => {
+    const rowNum = worksheet.rowCount + 1;
+    const sample = sampleFile.data.find(
+      (s: JSONObject) => String(s.SampleCode) === sampleCode
+    );
+
+    const sampleInfo = [
+      sample?.Field_ID ?? sampleCode,
+      sample?.Depth ?? null,
+      sample?.Sampled_Date_Time
+        ? String(sample.Sampled_Date_Time).split(" ")[0]
+        : null,
+    ];
+
+    sampleInfo.forEach((value, i) => {
+      const cell = worksheet.getCell(rowNum, i + 3);
+      cell.value = value;
+      cell.font = { size: 10, name: "Arial" };
+      cell.border = FULL_BORDER;
+      cell.alignment = { horizontal: "center" };
+    });
+
+    for (let i = 6; i <= width; i++) {
+      const analyte = worksheet.getColumn(i).key;
+      const result = table.data.find((test: JSONObject) => {
+        return (
+          String(test.SampleCode) === sampleCode &&
+          test.ChemCode === analyte &&
+          test.Result_Type === "REG"
+        );
+      });
+
+      const cell = worksheet.getCell(rowNum, i);
+      cell.border = FULL_BORDER;
+      cell.alignment = { horizontal: "center" };
+
+      if (!result) {
+        cell.value = "-";
+        cell.font = { size: 10, name: "Arial" };
+        continue;
+      }
+
+      let value = Number(result.Result);
+      if (result.Result_Unit === "ug/L" || result.Result_Unit === "ug/kg") {
+        value = value / 1000;
+      }
+
+      // Results below LOR are plain text, detections are bold
+      cell.value = result.Prefix === "<" ? `<${value}` : value;
+      cell.font = { size: 10, name: "Arial", bold: result.Prefix !== "<" };
+    }
+  });
+};
 
 export const writeResults = (
   worksheet: ExcelJS.Worksheet,
-  table: JSONObject
+  table: JSONObject,
+  sampleFile: JSONObject
 ) => {
   writeLORs(worksheet, table);
   writeUnits(worksheet, table);
-  writeData(worksheet, table);
+  writeData(worksheet, table, sampleFile);
 };

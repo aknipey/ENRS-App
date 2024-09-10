@@ -1,6 +1,7 @@
 import ExcelJS from "exceljs";
 import { JSONObject } from "../types/fileStorage";
 import { FULL_BORDER } from "../consts/xlsxFormattingConsts";
+import { Standard } from "../Standards/standardsTypes";
 
 const writeLORs = (worksheet: ExcelJS.Worksheet, table: JSONObject) => {
   const rowNum = worksheet.rowCount + 1;
@@ -120,6 +121,7 @@ const writeUnits = (worksheet: ExcelJS.Worksheet, table: JSONObject) => {
 const writeData = (
   worksheet: ExcelJS.Worksheet,
   table: JSONObject,
+  standards: Standard[],
   sampleFile: JSONObject
 ) => {
   const width = worksheet.columnCount;
@@ -182,6 +184,19 @@ const writeData = (
       // Results below LOR are plain text, detections are bold
       cell.value = result.Prefix === "<" ? `<${value}` : value;
       cell.font = { size: 10, name: "Arial", bold: result.Prefix !== "<" };
+
+      // Shade exceedances with the colour of the exceeded standard
+      const exceededNames = result.exceeded_standards.split(", ");
+      const exceeded = standards.find((s) =>
+        exceededNames.includes(s.visual.name)
+      );
+      if (exceeded) {
+        cell.fill = {
+          type: "pattern",
+          pattern: "solid",
+          fgColor: { argb: exceeded.visual.colour.replace("#", "") },
+        };
+      }
     }
   });
 };
@@ -189,9 +204,10 @@ const writeData = (
 export const writeResults = (
   worksheet: ExcelJS.Worksheet,
   table: JSONObject,
+  standards: Standard[],
   sampleFile: JSONObject
 ) => {
   writeLORs(worksheet, table);
   writeUnits(worksheet, table);
-  writeData(worksheet, table, sampleFile);
+  writeData(worksheet, table, standards, sampleFile);
 };

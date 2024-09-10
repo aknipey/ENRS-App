@@ -13,7 +13,7 @@ export const createTable = (
 ) => {
   writeHeaders(worksheet, table);
   let rowNum = writeStandards(worksheet, standards);
-  writeResults(worksheet, table, sampleFile);
+  writeResults(worksheet, table, standards, sampleFile);
   //formatSheet(worksheet);
 
 };

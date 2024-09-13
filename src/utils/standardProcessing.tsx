@@ -138,19 +138,20 @@ export const findTableExceedances = (
         // Get all the relevant chem profiles from the standard. Look at chem and depth
         const chemProfiles = standard.values.filter(
           (profile: ChemicalProfile) => {
+            if (profile.chemCode !== chem.ChemCode) return false;
             const chemDepth = findSampleDepth(chem, sampleData);
             if (profile?.conditions) {
               const depthConds = processConditions(profile.conditions);
               if (!depthConds) {
                 // console.log("Profile conditions but not matched numbers");
-                return profile.chemCode === chem.ChemCode;
+                return true;
               }
               if (chemDepth < depthConds.upper) return false;
-              if (depthConds.lower && chemDepth >= depthConds.upper)
+              if (depthConds.lower && chemDepth >= depthConds.lower)
                 return false;
               return true;
             }
-            return profile.chemCode === chem.ChemCode;
+            return true;
           }
         );
 

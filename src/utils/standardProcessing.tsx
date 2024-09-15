@@ -179,11 +179,11 @@ export const findTableExceedances = (
           }
 
           // Special Cases with pH and O2
-          if (chem.ChemCode.includes("pH_")) {
+          if (typeof profile.value === "object") {
             if (
               (result < (profile.value as RangeValue).min ||
                 result > (profile.value as RangeValue).max) &&
-              resultUnit !== "%"
+              (resultUnit !== "%" || profile.units === "%")
             ) {
               exceeded_standards += `${standard.visual.name}, `;
               exceeded_notes += `- Outside ${profile.chemName} range of ${

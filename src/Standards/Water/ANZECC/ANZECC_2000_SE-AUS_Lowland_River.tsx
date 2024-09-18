@@ -83,5 +83,12 @@ export const ANZECC_2000_SE_AUS_Lowland_River: Standard = {
       units: "NTU",
       comments: "",
     },
+    {
+      chemCode: "TSS",
+      chemName: "Suspended Solids",
+      value: 50,
+      units: "mg/L",
+      comments: "Table 8.2.12 NSW. 6 mg/L for coastal rivers",
+    },
   ],
 };

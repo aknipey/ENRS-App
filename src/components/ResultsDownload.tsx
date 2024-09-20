@@ -83,7 +83,7 @@ export const ResultsDownload = memo(function ResultsDownloadComp() {
       const blob = new Blob([buffer], {
         type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
       });
-      const fileName = currentChemFileName.replace(/\.CSV$/, "-RESULTS.xlsx");
+      const fileName = currentChemFileName.replace(/\.CSV$/i, "-RESULTS.xlsx");
 
       // Create a download link
       const url = window.URL.createObjectURL(blob);

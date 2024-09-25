@@ -102,9 +102,15 @@ export const findTableExceedances = (
       let resultUnit = chem.Result_Unit;
       let hasStandard = false;
       const sampleMatrix = findSampleMatrix(chem, sampleData);
+      const sampleType = sampleData.find(
+        (sample: JSONObject) => String(sample.SampleCode) === chem.SampleCode
+      )?.Sample_Type;
 
-      // Returning if not a regular result
-      if (chem.Result_Type !== "REG") {
+      // Returning if not a regular result or a lab QC sample
+      if (
+        chem.Result_Type !== "REG" ||
+        ["LAB_D", "LCS", "MB", "MS", "NCP"].includes(sampleType ?? "")
+      ) {
         return {
           ...chem,
           exceeded_standards,

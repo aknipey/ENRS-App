@@ -178,7 +178,7 @@ const writeData = (
 
       let value = Number(result.Result);
       if (result.Result_Unit === "ug/L" || result.Result_Unit === "ug/kg") {
-        value = value / 1000;
+        value = Number((value / 1000).toPrecision(10));
       }
 
       // Results below LOR are plain text, detections are bold

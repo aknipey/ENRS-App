@@ -4,7 +4,7 @@ import {
   ScreenedQSRules,
   SelectedStandardsIds,
 } from "../types/selectedStandardTypes";
-import { INITIAL_QS_RULES } from "../consts/screeningCriteriaQSConsts";
+import { INITIAL_QS_RULES } from "../consts/ScreeningCriteriaQSConsts";
 
 export const selectedStandardsIdsAtom = atom<SelectedStandardsIds>([]);
 

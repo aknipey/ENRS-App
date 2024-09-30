@@ -10,7 +10,7 @@ import {
   SEDIMENT_SETS,
   TEXTURE_SETS,
   WATER_SETS,
-} from "../consts/screeningCriteriaQSConsts";
+} from "../consts/ScreeningCriteriaQSConsts";
 import { useCallback } from "react";
 import Grid from '@mui/material/Grid2';
 

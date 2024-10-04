@@ -19,6 +19,30 @@ npm start
 
 Then open http://localhost:3000.
 
+## Example
+
+The [example](example) folder has a made-up sample file and chemistry file in the ESDAT format the lab sends.
+
+1. Open the app and tick the quick-select tables you need (here "A Res (S)").
+
+   ![App on start](docs/screenshots/1-open.jpg)
+
+2. Drop in the SAMPLE CSV.
+
+   ![Sample file selected](docs/screenshots/2-sample-file.jpg)
+
+3. Drop in the CHEMISTRY CSV. Download Results turns green.
+
+   ![Chemistry file selected](docs/screenshots/3-chemistry-file.jpg)
+
+4. Click Download Results. You get one sheet per quick-select table, plus a "Custom" sheet for standards picked below them. The criteria are across the top, followed by the lab LOR, the units and a row for each sample.
+
+   ![Result sheet](docs/screenshots/4-result.jpg)
+
+   Results below the LOR are plain, detections are bold, and results over a criterion are shaded in that criterion's colour (lead 450, arsenic 120 and benzo(a)pyrene 1.2 here).
+
+   ![Result rows](docs/screenshots/5-result-rows.png)
+
 ## Updating the guidelines
 
 Edit the standards as needed in src/Standards.

@@ -1,0 +1,5 @@
+SampleCode,Sampled_Date_Time,Field_ID,Blank1,Depth,Blank2,Matrix_Type,Sample_Type,Parent_Sample,Blank3,SDG,Lab_Name,Lab_SampleID,Lab_Comments,Lab_Report_Number
+EX0001001,12-Sep-24 10:00,BH01,,0.2,,SOIL,Normal,,13-Sep-24,LAB 13-Sep-24,LAB,EX0001001,,EX0001
+EX0001002,12-Sep-24 10:00,BH02,,0.5,,SOIL,Normal,,13-Sep-24,LAB 13-Sep-24,LAB,EX0001002,,EX0001
+EX0001003,12-Sep-24 10:00,BH03,,1.0,,SOIL,Normal,,13-Sep-24,LAB 13-Sep-24,LAB,EX0001003,,EX0001
+EX0001004,12-Sep-24 10:00,BH04,,1.5,,SOIL,Normal,,13-Sep-24,LAB 13-Sep-24,LAB,EX0001004,,EX0001
